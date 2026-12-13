@@ -1,0 +1,101 @@
+[
+  {
+    "id": "qau",
+    "name": "Quaid-i-Azam University",
+    "shortName": "QAU",
+    "cityId": "islamabad",
+    "logoAsset": "assets/images/universities/qau.png",
+    "website": "https://qau.edu.pk",
+    "hostelPageUrl": "https://qau.edu.pk/hostels",
+    "lat": 33.7462,
+    "lng": 73.1381
+  },
+  {
+    "id": "nust",
+    "name": "National University of Sciences and Technology",
+    "shortName": "NUST",
+    "cityId": "islamabad",
+    "logoAsset": "assets/images/universities/nust.png",
+    "website": "https://nust.edu.pk",
+    "hostelPageUrl": "https://nust.edu.pk/hostels",
+    "lat": 33.64472,
+    "lng": 72.98944
+  },
+  {
+    "id": "comsats",
+    "name": "COMSATS University Islamabad",
+    "shortName": "COMSATS",
+    "cityId": "islamabad",
+    "logoAsset": "assets/images/universities/comsats.png",
+    "website": "https://comsats.edu.pk",
+    "hostelPageUrl": "https://comsats.edu.pk/hostels",
+    "lat": 33.6516,
+    "lng": 73.1563
+  },
+  {
+    "id": "lums",
+    "name": "Lahore University of Management Sciences",
+    "shortName": "LUMS",
+    "cityId": "lahore",
+    "logoAsset": "assets/images/universities/lums.png",
+    "website": "https://lums.edu.pk",
+    "hostelPageUrl": "https://lums.edu.pk/hostels",
+    "lat": 31.4703,
+    "lng": 74.4106
+  },
+  {
+    "id": "pu",
+    "name": "University of the Punjab",
+    "shortName": "PU",
+    "cityId": "lahore",
+    "logoAsset": "assets/images/universities/pu.png",
+    "website": "https://pu.edu.pk",
+    "hostelPageUrl": "https://pu.edu.pk/hostels",
+    "lat": 31.5035,
+    "lng": 74.3086
+  },
+  {
+    "id": "ist",
+    "name": "Institute of Space Technology",
+    "shortName": "IST",
+    "cityId": "islamabad",
+    "logoAsset": "assets/images/universities/ist.png",
+    "website": "https://ist.edu.pk",
+    "hostelPageUrl": "https://ist.edu.pk/hostels",
+    "lat": 33.5199,
+    "lng": 73.1761
+  },
+  {
+    "id": "iub",
+    "name": "Islamia University Bahawalpur",
+    "shortName": "IUB",
+    "cityId": "bahawalpur",
+    "logoAsset": "assets/images/universities/iub.png",
+    "website": "https://iub.edu.pk",
+    "hostelPageUrl": "https://iub.edu.pk/hostels",
+    "lat": 29.3758,
+    "lng": 71.7605
+  },
+  {
+    "id": "uaf",
+    "name": "University of Agriculture Faisalabad",
+    "shortName": "UAF",
+    "cityId": "faisalabad",
+    "logoAsset": "assets/images/universities/uaf.png",
+    "website": "https://uaf.edu.pk",
+    "hostelPageUrl": "https://uaf.edu.pk/hostels",
+    "lat": 31.4347,
+    "lng": 73.0686
+  },
+  {
+    "id": "bzu",
+    "name": "Bahauddin Zakariya University",
+    "shortName": "BZU",
+    "cityId": "multan",
+    "logoAsset": "assets/images/universities/bzu.png",
+    "website": "https://bzu.edu.pk",
+    "hostelPageUrl": "https://bzu.edu.pk/hostels",
+    "lat": 30.2713,
+    "lng": 71.5053
+  }
+]

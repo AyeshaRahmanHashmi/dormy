@@ -1,0 +1,139 @@
+[
+  {
+    "id": "sim_purchase",
+    "week": 1,
+    "category": "connectivity",
+    "title": "Buy SIM & complete NADRA verification",
+    "description": "Purchase a local SIM (Jazz, Zong, Telenor, or Ufone) and complete biometric verification at a Nadra franchise or retailer.",
+    "taskNodeId": "sim_purchased",
+    "dependsOn": [],
+    "requiresEvidence": false
+  },
+  {
+    "id": "hostel_checkin",
+    "week": 1,
+    "category": "accommodation",
+    "title": "Hostel check-in",
+    "description": "Move into your selected hostel. If you haven't chosen one yet, browse university-linked hostels first.",
+    "taskNodeId": "hostel_selected",
+    "dependsOn": [],
+    "requiresEvidence": false,
+    "deepLink": "hostels"
+  },
+  {
+    "id": "international_office",
+    "week": 1,
+    "category": "university",
+    "title": "Register with university international office",
+    "description": "Visit your university's international student office to complete registration and collect your student ID.",
+    "taskNodeId": "arrival_confirmed",
+    "dependsOn": [],
+    "requiresEvidence": false
+  },
+  {
+    "id": "bank_account",
+    "week": 1,
+    "category": "finance",
+    "title": "Open student bank account",
+    "description": "Open an account at HBL, Meezan, or Ufone Microfinance. Bring your passport, admission letter, and SIM.",
+    "taskNodeId": "bank_account_opened",
+    "dependsOn": ["sim_purchased"],
+    "requiresEvidence": false
+  },
+  {
+    "id": "medical_checkup",
+    "week": 1,
+    "category": "health",
+    "title": "Medical checkup at campus clinic",
+    "description": "Complete the required medical examination at your university's health center.",
+    "taskNodeId": "medical_checkup_done",
+    "dependsOn": [],
+    "requiresEvidence": false
+  },
+  {
+    "id": "syllabus_upload",
+    "week": 2,
+    "category": "academic",
+    "title": "Upload syllabus for calendar extraction",
+    "description": "Upload your course syllabus PDF so the app can extract deadlines and add them to your calendar.",
+    "taskNodeId": "syllabus_uploaded",
+    "dependsOn": ["arrival_confirmed"],
+    "requiresEvidence": false,
+    "deepLink": "syllabus"
+  },
+  {
+    "id": "calendar_sync",
+    "week": 2,
+    "category": "academic",
+    "title": "Sync deadlines to device calendar",
+    "description": "Review extracted events and confirm them to write to your device calendar.",
+    "taskNodeId": "calendar_synced",
+    "dependsOn": ["syllabus_uploaded"],
+    "requiresEvidence": false,
+    "deepLink": "syllabus"
+  },
+  {
+    "id": "transport_setup",
+    "week": 2,
+    "category": "transport",
+    "title": "Buy bike or register for Metro card",
+    "description": "Arrange local transport: purchase a motorbike or register for a Metro Bus card in your city.",
+    "taskNodeId": "transport_arranged",
+    "dependsOn": [],
+    "requiresEvidence": false
+  },
+  {
+    "id": "campus_visit",
+    "week": 2,
+    "category": "university",
+    "title": "Visit main campus",
+    "description": "Walk through your main campus to locate key buildings: library, cafeteria, international office, and clinic.",
+    "taskNodeId": "campus_visited",
+    "dependsOn": [],
+    "requiresEvidence": false,
+    "deepLink": "map"
+  },
+  {
+    "id": "whatsapp_local",
+    "week": 2,
+    "category": "connectivity",
+    "title": "Set up WhatsApp with local number",
+    "description": "Update your WhatsApp to your new Pakistani number and inform family and friends.",
+    "taskNodeId": "whatsapp_setup_done",
+    "dependsOn": ["sim_purchased"],
+    "requiresEvidence": false
+  },
+  {
+    "id": "culture_explore",
+    "week": "ongoing",
+    "category": "integration",
+    "title": "Explore culture norms cards",
+    "description": "Swipe through at least 5 culture cards to learn about local customs and social norms.",
+    "taskNodeId": "culture_cards_viewed",
+    "dependsOn": [],
+    "requiresEvidence": false,
+    "deepLink": "culture"
+  },
+  {
+    "id": "wellbeing_checkin",
+    "week": "ongoing",
+    "category": "wellbeing",
+    "title": "Complete a wellbeing check-in",
+    "description": "Chat with the wellbeing companion or complete a check-in to reflect on how you're settling in.",
+    "taskNodeId": "wellbeing_checkin_done",
+    "dependsOn": [],
+    "requiresEvidence": false,
+    "deepLink": "wellbeing"
+  },
+  {
+    "id": "events_explore",
+    "week": "ongoing",
+    "category": "integration",
+    "title": "Browse city events",
+    "description": "View at least 3 events happening in your city and consider attending one.",
+    "taskNodeId": "events_viewed",
+    "dependsOn": [],
+    "requiresEvidence": false,
+    "deepLink": "events"
+  }
+]

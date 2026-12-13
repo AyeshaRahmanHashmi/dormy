@@ -1,0 +1,62 @@
+name: dormy
+description: Dormy - a companion for students arriving in a new city.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  supabase_flutter: ^2.5.6
+  google_generative_ai: ^0.4.3
+
+  # --- Updated plugins ---
+  flutter_tts: ^4.2.5        # Upgraded from ^4.0.2
+  rive: ^0.14.5              # Upgraded from ^0.13.13, attempt to resolve rive_common warning [citation:2]
+  file_picker: ^13.4.1       # Upgraded from ^8.0.7, resolves compileSdk dependency issue [citation:6]
+  # -----------------------
+
+  add_2_calendar: ^3.0.1
+  flutter_dotenv: ^5.1.0
+  firebase_core: ^3.3.0
+  firebase_auth: ^5.1.4
+  cloud_firestore: ^5.2.1
+  flutter_animate: ^4.5.0
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  url_launcher: ^6.3.0
+  syncfusion_flutter_pdf: ^35.2.17  # Please verify this version number
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - .env
+    - assets/data/
+    - assets/images/mascot/
+    - assets/images/blobman/
+    - assets/images/universities/
+    - assets/rive/
+
+  fonts:
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu.ttf

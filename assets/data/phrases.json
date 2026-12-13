@@ -1,0 +1,642 @@
+[
+  {
+    "id": "rickshaw_01",
+    "category": "Rickshaw",
+    "english": "Brother, will you go to [place]?",
+    "urdu": "بھائی، [جگہ] چلیں گے؟",
+    "roman": "Bhai, [jagah] chalen ge?",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_02",
+    "category": "Rickshaw",
+    "english": "How much to go?",
+    "urdu": "کتنے پیسے لگو گے؟",
+    "roman": "Kitne paise lagenge?",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_03",
+    "category": "Rickshaw",
+    "english": "Stop here.",
+    "urdu": "یہاں روکیں۔",
+    "roman": "Yahan roken.",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_04",
+    "category": "Rickshaw",
+    "english": "Go straight.",
+    "urdu": "سیدھا چلیں۔",
+    "roman": "Seedha chalen.",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_05",
+    "category": "Rickshaw",
+    "english": "Turn left.",
+    "urdu": "بائیں مڑیں۔",
+    "roman": "Baayen murein.",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_06",
+    "category": "Rickshaw",
+    "english": "Turn right.",
+    "urdu": "دائیں مڑیں۔",
+    "roman": "Daayen murein.",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_07",
+    "category": "Rickshaw",
+    "english": "Turn on the meter.",
+    "urdu": "میٹر چلاؤ۔",
+    "roman": "Meter chalao.",
+    "genderVariant": null
+  },
+  {
+    "id": "rickshaw_08",
+    "category": "Rickshaw",
+    "english": "This is too expensive.",
+    "urdu": "یہ بہت مہنگا ہے۔",
+    "roman": "Yeh bohat mehanga hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "market_01",
+    "category": "Market",
+    "english": "How much is this?",
+    "urdu": "یہ کتنے کا ہے؟",
+    "roman": "Yeh kitne ka hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "market_02",
+    "category": "Market",
+    "english": "Lower the price a bit.",
+    "urdu": "تھوڑا کم کریں۔",
+    "roman": "Thora kam karein.",
+    "genderVariant": null
+  },
+  {
+    "id": "market_03",
+    "category": "Market",
+    "english": "What is the final price?",
+    "urdu": "آخری قیمت کیا ہے؟",
+    "roman": "Aakhri qeemat kya hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "market_04",
+    "category": "Market",
+    "english": "I will take it.",
+    "urdu": "میں لے لوں گا۔",
+    "roman": "Main le loonga.",
+    "genderVariant": "Female: میں لے لوں گی (Main le loongi)"
+  },
+  {
+    "id": "market_05",
+    "category": "Market",
+    "english": "Do you have another color?",
+    "urdu": "کیا کوئی اور رنگ ہے؟",
+    "roman": "Kya koi aur rang hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "market_06",
+    "category": "Market",
+    "english": "Give me a receipt.",
+    "urdu": "رسید دے دیں۔",
+    "roman": "Raseed de dein.",
+    "genderVariant": null
+  },
+  {
+    "id": "market_07",
+    "category": "Market",
+    "english": "I don't want it, thank you.",
+    "urdu": "نہیں چاہیے، شکریہ۔",
+    "roman": "Nahin chahiye, shukriya.",
+    "genderVariant": null
+  },
+  {
+    "id": "market_08",
+    "category": "Market",
+    "english": "Do you take cards?",
+    "urdu": "کارڈ چلے گا؟",
+    "roman": "Card chale ga?",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_01",
+    "category": "Bank",
+    "english": "I want to open an account.",
+    "urdu": "مجھے اکاؤنٹ کھلوانا ہے۔",
+    "roman": "Mujhe account khulwana hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_02",
+    "category": "Bank",
+    "english": "What documents are needed?",
+    "urdu": "کیا کاغذات چاہیے؟",
+    "roman": "Kya kaghazat chahiye?",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_03",
+    "category": "Bank",
+    "english": "I am a student.",
+    "urdu": "میں طالب علم ہوں۔",
+    "roman": "Main talib-e-ilm hoon.",
+    "genderVariant": "Female: میں طالبہ ہوں (Main taliba hoon)"
+  },
+  {
+    "id": "bank_04",
+    "category": "Bank",
+    "english": "Where is the ATM?",
+    "urdu": "اے ٹی ایم کہاں ہے؟",
+    "roman": "ATM kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_05",
+    "category": "Bank",
+    "english": "I need help with this form.",
+    "urdu": "مجھے اس فارم میں مدد چاہیے۔",
+    "roman": "Mujhe is form mein madad chahiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_06",
+    "category": "Bank",
+    "english": "What is the minimum balance?",
+    "urdu": "کم از کم بیلنس کتنا ہے؟",
+    "roman": "Kam az kam balance kitna hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_07",
+    "category": "Bank",
+    "english": "I don't understand.",
+    "urdu": "مجھے سمجھ نہیں آیا۔",
+    "roman": "Mujhe samajh nahin aya.",
+    "genderVariant": null
+  },
+  {
+    "id": "bank_08",
+    "category": "Bank",
+    "english": "Please speak slowly.",
+    "urdu": "آہستہ بولیں۔",
+    "roman": "Aahista bolein.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_01",
+    "category": "Hospital",
+    "english": "I need a doctor.",
+    "urdu": "مجھے ڈاکٹر چاہیے۔",
+    "roman": "Mujhe doctor chahiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_02",
+    "category": "Hospital",
+    "english": "Where is the emergency?",
+    "urdu": "ایمرجنسی کہاں ہے؟",
+    "roman": "Emergency kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_03",
+    "category": "Hospital",
+    "english": "I have a fever.",
+    "urdu": "مجھے بخار ہے۔",
+    "roman": "Mujhe bukhar hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_04",
+    "category": "Hospital",
+    "english": "I have a stomach ache.",
+    "urdu": "میرا پیٹ درد کر رہا ہے۔",
+    "roman": "Mera pait dard kar raha hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_05",
+    "category": "Hospital",
+    "english": "I am allergic to...",
+    "urdu": "مجھے ... سے الرجی ہے۔",
+    "roman": "Mujhe ... se allergy hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_06",
+    "category": "Hospital",
+    "english": "Call an ambulance.",
+    "urdu": "ایمبولینس بلائیں۔",
+    "roman": "Ambulance bulayen.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_07",
+    "category": "Hospital",
+    "english": "I need medicine.",
+    "urdu": "مجھے دوا چاہیے۔",
+    "roman": "Mujhe dawa chahiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "hospital_08",
+    "category": "Hospital",
+    "english": "Where is the pharmacy?",
+    "urdu": "فارمیسی کہاں ہے؟",
+    "roman": "Pharmacy kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_01",
+    "category": "Campus office",
+    "english": "Where is the international office?",
+    "urdu": "انٹرنیشنل آفس کہاں ہے؟",
+    "roman": "International office kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_02",
+    "category": "Campus office",
+    "english": "I am a new international student.",
+    "urdu": "میں نیا انٹرنیشنل طالب علم ہوں۔",
+    "roman": "Main naya international talib-e-ilm hoon.",
+    "genderVariant": "Female: میں نئی انٹرنیشنل طالبہ ہوں (Main nai international taliba hoon)"
+  },
+  {
+    "id": "campus_03",
+    "category": "Campus office",
+    "english": "I need my student ID card.",
+    "urdu": "مجھے اپنا سٹوڈنٹ آئی ڈی کارڈ چاہیے۔",
+    "roman": "Mujhe apna student ID card chahiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_04",
+    "category": "Campus office",
+    "english": "Where is the library?",
+    "urdu": "لائبریری کہاں ہے؟",
+    "roman": "Library kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_05",
+    "category": "Campus office",
+    "english": "Which building is this?",
+    "urdu": "یہ کون سی عمارت ہے؟",
+    "roman": "Yeh kaun si imarat hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_06",
+    "category": "Campus office",
+    "english": "Can you help me?",
+    "urdu": "کیا آپ میری مدد کر سکتے ہیں؟",
+    "roman": "Kya aap meri madad kar sakte hain?",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_07",
+    "category": "Campus office",
+    "english": "I need to meet the registrar.",
+    "urdu": "مجھے رجسٹرار سے ملنا ہے۔",
+    "roman": "Mujhe registrar se milna hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "campus_08",
+    "category": "Campus office",
+    "english": "What time does the office open?",
+    "urdu": "آفس کتنے بجے کھلتا ہے؟",
+    "roman": "Office kitne baje khulta hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_01",
+    "category": "Hostel/landlord",
+    "english": "What is the monthly rent?",
+    "urdu": "ماہانہ کرایہ کتنا ہے؟",
+    "roman": "Mahana kiraya kitna hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_02",
+    "category": "Hostel/landlord",
+    "english": "Is water and electricity included?",
+    "urdu": "کیا پانی اور بجلی شامل ہے؟",
+    "roman": "Kya paani aur bijli shamil hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_03",
+    "category": "Hostel/landlord",
+    "english": "Is there a security deposit?",
+    "urdu": "کیا سیکیورٹی ڈپازٹ ہے؟",
+    "roman": "Kya security deposit hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_04",
+    "category": "Hostel/landlord",
+    "english": "Are meals provided?",
+    "urdu": "کیا کھانا ملتا ہے؟",
+    "roman": "Kya khana milta hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_05",
+    "category": "Hostel/landlord",
+    "english": "Is there Wi-Fi?",
+    "urdu": "کیا وائی فائی ہے؟",
+    "roman": "Kya Wi-Fi hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "hostel_06",
+    "category": "Hostel/landlord",
+    "english": "Can I see the room?",
+    "urdu": "کیا میں کمرہ دیکھ سکتا ہوں؟",
+    "roman": "Kya main kamra dekh sakta hoon?",
+    "genderVariant": "Female: کیا میں کمرہ دیکھ سکتی ہوں؟ (Kya main kamra dekh sakti hoon?)"
+  },
+  {
+    "id": "hostel_07",
+    "category": "Hostel/landlord",
+    "english": "I want to move in next week.",
+    "urdu": "میں اگلے ہفتے شفٹ ہونا چاہتا ہوں۔",
+    "roman": "Main agle hafte shift hona chahta hoon.",
+    "genderVariant": "Female: میں اگلے ہفتے شفٹ ہونا چاہتی ہوں۔ (Main agle hafte shift hona chahti hoon.)"
+  },
+  {
+    "id": "hostel_08",
+    "category": "Hostel/landlord",
+    "english": "Is there a curfew or gate timing?",
+    "urdu": "گیٹ بند ہونے کا کیا وقت ہے؟",
+    "roman": "Gate band hone ka kya waqt hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_01",
+    "category": "Emergency",
+    "english": "Help!",
+    "urdu": "مدد!",
+    "roman": "Madad!",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_02",
+    "category": "Emergency",
+    "english": "Call the police.",
+    "urdu": "پولیس کو بلائیں۔",
+    "roman": "Police ko bulayen.",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_03",
+    "category": "Emergency",
+    "english": "Call an ambulance.",
+    "urdu": "ایمبولینس بلائیں۔",
+    "roman": "Ambulance bulayen.",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_04",
+    "category": "Emergency",
+    "english": "I am lost.",
+    "urdu": "میں راستہ بھول گیا ہوں۔",
+    "roman": "Main raasta bhool gaya hoon.",
+    "genderVariant": "Female: میں راستہ بھول گئی ہوں۔ (Main raasta bhool gayi hoon.)"
+  },
+  {
+    "id": "emergency_05",
+    "category": "Emergency",
+    "english": "I need help.",
+    "urdu": "مجھے مدد چاہیے۔",
+    "roman": "Mujhe madad chahiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_06",
+    "category": "Emergency",
+    "english": "Someone stole my phone.",
+    "urdu": "کسی نے میرا فون چرایا ہے۔",
+    "roman": "Kisi ne mera phone churaya hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_07",
+    "category": "Emergency",
+    "english": "Where is the nearest hospital?",
+    "urdu": "قریب ترین ہسپتال کہاں ہے؟",
+    "roman": "Qareeb tareen hospital kahan hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "emergency_08",
+    "category": "Emergency",
+    "english": "I don't feel well.",
+    "urdu": "میری طبیعت ٹھیک نہیں ہے۔",
+    "roman": "Meri tabiyat theek nahin hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_01",
+    "category": "Food",
+    "english": "The bill, please.",
+    "urdu": "بل دیجیے۔",
+    "roman": "Bill dijiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_02",
+    "category": "Food",
+    "english": "Less spicy, please.",
+    "urdu": "مرچ کم، مہربانی۔",
+    "roman": "Mirch kam, meherbani.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_03",
+    "category": "Food",
+    "english": "No sugar.",
+    "urdu": "چینی نہیں۔",
+    "roman": "Cheeni nahin.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_04",
+    "category": "Food",
+    "english": "I am vegetarian.",
+    "urdu": "میں سبزی کھاتا ہوں۔",
+    "roman": "Main sabzi khata hoon.",
+    "genderVariant": "Female: میں سبزی کھاتی ہوں۔ (Main sabzi khati hoon.)"
+  },
+  {
+    "id": "food_05",
+    "category": "Food",
+    "english": "Bottled water, please.",
+    "urdu": "بوتل پانی دیں۔",
+    "roman": "Bottle paani dein.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_06",
+    "category": "Food",
+    "english": "Pack it to go, please.",
+    "urdu": "پارسل کر دیں۔",
+    "roman": "Parcel kar dein.",
+    "genderVariant": null
+  },
+  {
+    "id": "food_07",
+    "category": "Food",
+    "english": "Is this halal?",
+    "urdu": "کیا یہ حلال ہے؟",
+    "roman": "Kya yeh halal hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "food_08",
+    "category": "Food",
+    "english": "The food is delicious.",
+    "urdu": "کھانا بہت مزے دار ہے۔",
+    "roman": "Khana bohat mazedar hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "police_01",
+    "category": "Police",
+    "english": "I need to file a report.",
+    "urdu": "مجھے رپورٹ درج کروانی ہے۔",
+    "roman": "Mujhe report darj karwani hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "police_02",
+    "category": "Police",
+    "english": "Here is my passport.",
+    "urdu": "یہ میرا پاسپورٹ ہے۔",
+    "roman": "Yeh mera passport hai.",
+    "genderVariant": null
+  },
+  {
+    "id": "police_03",
+    "category": "Police",
+    "english": "I am a student at [university].",
+    "urdu": "میں [یونیورسٹی] کا طالب علم ہوں۔",
+    "roman": "Main [university] ka talib-e-ilm hoon.",
+    "genderVariant": "Female: میں [یونیورسٹی] کی طالبہ ہوں۔ (Main [university] ki taliba hoon.)"
+  },
+  {
+    "id": "police_04",
+    "category": "Police",
+    "english": "I don't understand Urdu well.",
+    "urdu": "میں اردو زیادہ نہیں سمجھتا۔",
+    "roman": "Main Urdu zyada nahin samajhta.",
+    "genderVariant": "Female: میں اردو زیادہ نہیں سمجھتی۔ (Main Urdu zyada nahin samajhti.)"
+  },
+  {
+    "id": "police_05",
+    "category": "Police",
+    "english": "Can I call my embassy?",
+    "urdu": "کیا میں اپنا سفارت خانہ کال کر سکتا ہوں؟",
+    "roman": "Kya main apna embassy call kar sakta hoon?",
+    "genderVariant": "Female: ...کر سکتی ہوں؟ (...kar sakti hoon?)"
+  },
+  {
+    "id": "police_06",
+    "category": "Police",
+    "english": "What is the problem?",
+    "urdu": "کیا مسئلہ ہے؟",
+    "roman": "Kya masla hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "police_07",
+    "category": "Police",
+    "english": "I didn't do anything wrong.",
+    "urdu": "میں نے کچھ غلط نہیں کیا۔",
+    "roman": "Main ne kuch ghalat nahin kiya.",
+    "genderVariant": null
+  },
+  {
+    "id": "police_08",
+    "category": "Police",
+    "english": "Please call my university.",
+    "urdu": "مہربانی سے میری یونیورسٹی کو کال کریں۔",
+    "roman": "Meherbani se meri university ko call karein.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_01",
+    "category": "Small talk",
+    "english": "Hello (peace be upon you).",
+    "urdu": "السلام علیکم۔",
+    "roman": "Assalam-o-alaikum.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_02",
+    "category": "Small talk",
+    "english": "How are you?",
+    "urdu": "آپ کیسے ہیں؟",
+    "roman": "Aap kaise hain?",
+    "genderVariant": "To a woman: آپ کیسی ہیں؟ (Aap kaisi hain?)"
+  },
+  {
+    "id": "smalltalk_03",
+    "category": "Small talk",
+    "english": "I am fine.",
+    "urdu": "میں ٹھیک ہوں۔",
+    "roman": "Main theek hoon.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_04",
+    "category": "Small talk",
+    "english": "Thank you.",
+    "urdu": "شکریہ۔",
+    "roman": "Shukriya.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_05",
+    "category": "Small talk",
+    "english": "Excuse me / Sorry.",
+    "urdu": "معاف کیجیے۔",
+    "roman": "Maaf keejiye.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_06",
+    "category": "Small talk",
+    "english": "What is your name?",
+    "urdu": "آپ کا نام کیا ہے؟",
+    "roman": "Aap ka naam kya hai?",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_07",
+    "category": "Small talk",
+    "english": "Goodbye.",
+    "urdu": "خدا حافظ۔",
+    "roman": "Khuda hafiz.",
+    "genderVariant": null
+  },
+  {
+    "id": "smalltalk_08",
+    "category": "Small talk",
+    "english": "Yes / No.",
+    "urdu": "ہاں / نہیں۔",
+    "roman": "Haan / Nahin.",
+    "genderVariant": null
+  }
+]

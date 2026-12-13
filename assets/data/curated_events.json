@@ -1,0 +1,98 @@
+[
+  {
+    "id": "lahore_literary_festival",
+    "cityId": "lahore",
+    "title": "Lahore Literary Festival",
+    "category": "culture",
+    "date": "2026-03-15",
+    "dateNote": "Annual; exact date varies",
+    "location": "Alhamra Arts Council, Lahore",
+    "description": "Annual literary festival with Pakistani novelists, poets, and journalists. Evening mushaira poetry recitals are the highlight. Free entry; register online.",
+    "sourceUrl": "https://thingstodoinpakistan.com/events/",
+    "isFree": true
+  },
+  {
+    "id": "jashn_e_baharan",
+    "cityId": "lahore",
+    "title": "Jashn-e-Baharan Spring Festival",
+    "category": "festival",
+    "date": "2026-04-01",
+    "dateNote": "April; exact dates vary",
+    "location": "Jilani Park & Greater Iqbal Park, Lahore",
+    "description": "Lahore's official spring celebration with flower shows, cultural performances, and food stalls. Best paired with a visit to Shalimar Gardens.",
+    "sourceUrl": "https://thingstodoinpakistan.com/events/",
+    "isFree": true
+  },
+  {
+    "id": "islamabad_eat",
+    "cityId": "islamabad",
+    "title": "Islamabad Eat",
+    "category": "food",
+    "date": "2026-04-15",
+    "dateNote": "April; exact dates vary",
+    "location": "Islamabad (venue varies)",
+    "description": "Annual food festival with restaurants and home kitchens. Stalls from Rawalpindi's old city serve the most traditional food.",
+    "sourceUrl": "https://thingstodoinpakistan.com/events/",
+    "isFree": true
+  },
+  {
+    "id": "lok_mela",
+    "cityId": "islamabad",
+    "title": "Lok Mela Folk Festival",
+    "category": "culture",
+    "date": "2026-10-10",
+    "dateNote": "October; 10-day festival",
+    "location": "Lok Virsa, Shakarparian, Islamabad",
+    "description": "Pakistan's largest folk festival with craftspeople, musicians, and food from every province. Each province has its own pavilion.",
+    "sourceUrl": "https://greenpaktourism.com/events",
+    "isFree": true
+  },
+  {
+    "id": "urs_shah_rukn_e_alam",
+    "cityId": "multan",
+    "title": "Urs of Shah Rukn-e-Alam",
+    "category": "religious",
+    "date": "2026-10-20",
+    "dateNote": "Follows Islamic lunar calendar; date shifts yearly",
+    "location": "Shrine of Shah Rukn-e-Alam, Multan",
+    "description": "Multan's largest Sufi gathering. Qawwali through the night, hundreds of thousands of devotees. Shrine rooftop offers panoramic views.",
+    "sourceUrl": "https://thingstodoinpakistan.com/events/",
+    "isFree": true
+  },
+  {
+    "id": "urs_data_ganj_bakhsh",
+    "cityId": "lahore",
+    "title": "Urs of Data Ganj Bakhsh",
+    "category": "religious",
+    "date": "2026-09-01",
+    "dateNote": "Follows Islamic lunar calendar; date shifts yearly",
+    "location": "Data Darbar, Lahore",
+    "description": "Lahore's largest gathering: three-day urs with qawwali and langar (free communal meal). Up to a million devotees.",
+    "sourceUrl": "https://greenpaktourism.com/events",
+    "isFree": true
+  },
+  {
+    "id": "mela_chiraghan",
+    "cityId": "lahore",
+    "title": "Mela Chiraghan (Festival of Lights)",
+    "category": "religious",
+    "date": "2026-03-25",
+    "dateNote": "Spring; end March",
+    "location": "Shrine of Madho Lal Hussain, Baghbanpura, Lahore",
+    "description": "Three-day festival on the death anniversary of Sufi saint Shah Hussain. Devotees carry oil lamps, kafi music and dhamal (meditative dance).",
+    "sourceUrl": "https://hilal.gov.pk/view-article.php?i=8544",
+    "isFree": true
+  },
+  {
+    "id": "iqbal_day",
+    "cityId": "lahore",
+    "title": "Iqbal Day",
+    "category": "national",
+    "date": "2026-11-09",
+    "dateNote": "November 9 annually",
+    "location": "Tomb of Allama Iqbal, Lahore",
+    "description": "Pakistan honours its national poet Muhammad Iqbal. Guard-changing ceremony at his tomb. Public holiday.",
+    "sourceUrl": "https://greenpaktourism.com/events",
+    "isFree": true
+  }
+]

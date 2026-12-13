@@ -1,0 +1,184 @@
+[
+  {
+    "id": "food_01",
+    "category": "Food",
+    "title": "Sharing food is expected",
+    "body": "If a classmate offers you a bite of their lunch or chai, accepting is a friendly gesture. Refusing outright can seem cold. If you're full, say \"bas, shukriya\" (that's enough, thank you) with a smile.",
+    "tags": ["etiquette", "social"]
+  },
+  {
+    "id": "food_02",
+    "category": "Food",
+    "title": "Right hand for eating",
+    "body": "Use your right hand for eating and passing dishes. The left hand is considered unclean in South Asian dining etiquette, even among educated urban families.",
+    "tags": ["etiquette"]
+  },
+  {
+    "id": "food_03",
+    "category": "Food",
+    "title": "Tap water is not safe",
+    "body": "Never drink tap water. Stick to bottled or filtered water. Even locals boil or filter their water. Ice in roadside stalls is also risky.",
+    "tags": ["health", "safety"]
+  },
+  {
+    "id": "food_04",
+    "category": "Food",
+    "title": "Chai is the social ritual",
+    "body": "Tea (chai) is offered in almost every interaction — at offices, shops, and homes. Accepting is polite. You can ask for \"cheeni kam\" (less sugar) or \"doodh kam\" (less milk).",
+    "tags": ["social"]
+  },
+  {
+    "id": "transport_01",
+    "category": "Transport",
+    "title": "Agree on rickshaw fare first",
+    "body": "Rickshaws rarely use meters. Always agree on the fare before getting in. A typical short ride within a city should cost 100–300 PKR depending on distance and city.",
+    "tags": ["practical", "money"]
+  },
+  {
+    "id": "transport_02",
+    "category": "Transport",
+    "title": "Careem and Uber work in big cities",
+    "body": "Ride-hailing apps like Careem and Uber operate in Islamabad, Lahore, and other major cities. They're safer and fare is fixed, though sometimes slower than a rickshaw.",
+    "tags": ["practical"]
+  },
+  {
+    "id": "transport_03",
+    "category": "Transport",
+    "title": "Metro Bus is cheap and segregated",
+    "body": "Lahore, Islamabad, and Multan have Metro Bus systems. Fares are very low (20–40 PKR). Women's compartments or front sections are reserved.",
+    "tags": ["practical", "gender"]
+  },
+  {
+    "id": "money_01",
+    "category": "Money",
+    "title": "Bargaining is normal in bazaars",
+    "body": "In markets and with street vendors, the first price is rarely the final price. Counter-offer at 50–60% and settle somewhere in between. Fixed-price shops (malls, chains) don't bargain.",
+    "tags": ["practical", "social"]
+  },
+  {
+    "id": "money_02",
+    "category": "Money",
+    "title": "Cash is still king",
+    "body": "Many small shops, rickshaws, and street vendors only accept cash. Keep small notes (50, 100, 500 PKR). Cards work at larger restaurants and stores but not everywhere.",
+    "tags": ["practical"]
+  },
+  {
+    "id": "money_03",
+    "category": "Money",
+    "title": "Tipping is not mandatory",
+    "body": "Tipping is appreciated but not expected. Rounding up a rickshaw fare or leaving 50–100 PKR at a restaurant is a nice gesture but not required.",
+    "tags": ["etiquette"]
+  },
+  {
+    "id": "gender_01",
+    "category": "Gender norms",
+    "title": "Physical contact between genders",
+    "body": "In public, opposite-gender physical contact (handshakes, hugs) is less common than in Western countries. Let the other person initiate. Many women prefer not to shake hands with men.",
+    "tags": ["etiquette", "gender"]
+  },
+  {
+    "id": "gender_02",
+    "category": "Gender norms",
+    "title": "Women's safety and dress",
+    "body": "Dress modestly (covered shoulders and knees) to blend in, especially in bazaars and on public transport. Many female students carry a dupatta (scarf) for covering when needed.",
+    "tags": ["safety", "gender"]
+  },
+  {
+    "id": "gender_03",
+    "category": "Gender norms",
+    "title": "Separate seating on transport",
+    "body": "On Metro buses and some intercity coaches, women's sections are at the front. Men should avoid sitting there. This is enforced and respected.",
+    "tags": ["practical", "gender"]
+  },
+  {
+    "id": "prayer_01",
+    "category": "Prayer & holidays",
+    "title": "Friday prayer (Jummah)",
+    "body": "Friday around 1–2 PM is prayer time. Many shops close briefly, and traffic near mosques gets congested. Plan errands around this window.",
+    "tags": ["practical"]
+  },
+  {
+    "id": "prayer_02",
+    "category": "Prayer & holidays",
+    "title": "Ramadan changes the rhythm",
+    "body": "During Ramadan, restaurants close during daylight hours and offices operate on reduced schedules. Avoid eating or drinking in public during fasting hours out of respect.",
+    "tags": ["etiquette", "practical"]
+  },
+  {
+    "id": "prayer_03",
+    "category": "Prayer & holidays",
+    "title": "Eid holidays are quiet",
+    "body": "Eid-ul-Fitr and Eid-ul-Adha shut down most businesses for 2–3 days. Plan groceries and cash in advance. Hostels may have limited mess service.",
+    "tags": ["practical"]
+  },
+  {
+    "id": "safety_01",
+    "category": "Safety",
+    "title": "Emergency number: Rescue 1122",
+    "body": "For medical emergencies, fire, or accidents, call Rescue 1122. It operates across Punjab and is free. Save it in your phone now.",
+    "tags": ["safety"]
+  },
+  {
+    "id": "safety_02",
+    "category": "Safety",
+    "title": "Avoid isolated areas at night",
+    "body": "Stick to well-lit main roads after dark. Share your location with a friend when taking a rickshaw late. This is practical advice locals follow too.",
+    "tags": ["safety"]
+  },
+  {
+    "id": "safety_03",
+    "category": "Safety",
+    "title": "Police checkpoints are routine",
+    "body": "You may be stopped at police checkpoints. Keep your student ID and a copy of your passport with you. Stay polite and cooperative.",
+    "tags": ["safety", "practical"]
+  },
+  {
+    "id": "campus_01",
+    "category": "Campus etiquette",
+    "title": "Stand when a teacher enters",
+    "body": "In many Pakistani classrooms, students stand when the teacher enters as a sign of respect. Watch what your classmates do and follow suit.",
+    "tags": ["etiquette"]
+  },
+  {
+    "id": "campus_02",
+    "category": "Campus etiquette",
+    "title": "Senior-junior hierarchy exists",
+    "body": "Seniors (3rd/4th year) may expect a degree of deference from freshmen. It's informal but real. Being respectful costs nothing.",
+    "tags": ["social"]
+  },
+  {
+    "id": "campus_03",
+    "category": "Campus etiquette",
+    "title": "Group study is common",
+    "body": "Pakistani students often study in groups and share notes freely. If someone asks to borrow your notes, sharing is expected. Refusing can mark you as unfriendly.",
+    "tags": ["social"]
+  },
+  {
+    "id": "social_01",
+    "category": "Social",
+    "title": "Personal space is smaller",
+    "body": "In queues and crowded places, people stand closer than you might be used to. It's not aggressive; it's just density. Don't take offense.",
+    "tags": ["social"]
+  },
+  {
+    "id": "social_02",
+    "category": "Social",
+    "title": "Ask about family, but not too much",
+    "body": "\"How is your family?\" is a standard polite inquiry. But asking detailed questions about sisters or female relatives is inappropriate.",
+    "tags": ["etiquette", "gender"]
+  },
+  {
+    "id": "social_03",
+    "category": "Social",
+    "title": "Religion comes up casually",
+    "body": "People may ask your religion or invite you to mosque/church. It's usually curiosity, not pressure. A polite \"I'm [faith]\" or \"I'm not very religious\" is fine.",
+    "tags": ["social"]
+  },
+  {
+    "id": "social_04",
+    "category": "Social",
+    "title": "Don't refuse hospitality outright",
+    "body": "If invited for tea or a meal, accept at least once. Refusing repeatedly is seen as rejecting the person. If you truly can't, suggest another time.",
+    "tags": ["etiquette"]
+  }
+]

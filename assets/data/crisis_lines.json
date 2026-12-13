@@ -1,0 +1,53 @@
+[
+  {
+    "id": "umang",
+    "name": "Umang Mental Health Helpline",
+    "phone": "0311-7786264",
+    "hours": "24/7",
+    "description": "Pakistan's first 24/7 mental health helpline staffed by clinical psychologists, therapists, counsellors, and psychiatrists.",
+    "isTollFree": false,
+    "note": "Normal call charges apply. Staffed by trained mental health professionals.",
+    "sourceUrl": "https://themeetingmatters.com/blog/free-and-low-cost-counselling-in-pakistan-your-options"
+  },
+  {
+    "id": "rozan",
+    "name": "Rozan Counselling Helpline",
+    "phone": "0800-22444",
+    "alternatePhone": "0304-111-1741",
+    "hours": "Mon–Fri, 9:30 AM – 5:00 PM",
+    "description": "NGO helpline for young people, women, and children. Supports emotional, sexual, and reproductive health, including violence and abuse.",
+    "isTollFree": true,
+    "note": "Toll-free number. Shorter hours during Ramadan. Email: helpline@rozan.org",
+    "sourceUrl": "https://themeetingmatters.com/blog/free-and-low-cost-counselling-in-pakistan-your-options"
+  },
+  {
+    "id": "national_youth_helpline",
+    "name": "National Youth Helpline",
+    "phone": "0800-69457",
+    "hours": "Mon–Fri, 8:00 AM – 10:00 PM",
+    "description": "Government helpline (HEC/UNFPA) offering psychosocial first aid, counselling, and referrals for young people. Focus on mental health, reproductive health, and educational issues.",
+    "isTollFree": true,
+    "note": "Toll-free. Staffed by psychologists. Linked with university Youth Development Centres.",
+    "sourceUrl": "https://cwpakistan.com/national-youth-helpline-offers-confidential-support-for-stress-anxiety-and-personal-struggles/"
+  },
+  {
+    "id": "taskeen",
+    "name": "Taskeen Health Initiative",
+    "phone": "+92 316 827 5336",
+    "hours": "Mon–Sat, 11:00 AM – 11:00 PM",
+    "description": "Free telephone mental health support available across Pakistan. Also offers an AI chatbot for 24/7 initial support.",
+    "isTollFree": false,
+    "note": "Mobile number; normal call charges apply.",
+    "sourceUrl": "https://themeetingmatters.com/blog/free-and-low-cost-counselling-in-pakistan-your-options"
+  },
+  {
+    "id": "rescue_1122",
+    "name": "Rescue 1122",
+    "phone": "1122",
+    "hours": "24/7",
+    "description": "Emergency medical, fire, and rescue services across Punjab. Call for immediate danger or medical emergency.",
+    "isTollFree": true,
+    "note": "For life-threatening emergencies. Police: 15.",
+    "sourceUrl": null
+  }
+]

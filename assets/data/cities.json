@@ -1,0 +1,42 @@
+[
+  {
+    "id": "islamabad",
+    "name": "Islamabad",
+    "province": "Punjab/ICT",
+    "lat": 33.6844,
+    "lng": 73.0479,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "province": "Punjab/ICT",
+    "lat": 31.5204,
+    "lng": 74.3587,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "faisalabad",
+    "name": "Faisalabad",
+    "province": "Punjab/ICT",
+    "lat": 31.4180,
+    "lng": 73.0790,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "bahawalpur",
+    "name": "Bahawalpur",
+    "province": "Punjab/ICT",
+    "lat": 29.3956,
+    "lng": 71.6836,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "multan",
+    "name": "Multan",
+    "province": "Punjab/ICT",
+    "lat": 30.1575,
+    "lng": 71.5249,
+    "timezone": "Asia/Karachi"
+  }
+]
