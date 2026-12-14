@@ -10,6 +10,11 @@ class Env {
   static String get supabaseAnonKey => _get('SUPABASE_ANON_KEY');
   static String get geminiApiKey => _get('GEMINI_API_KEY');
 
+  /// Model name; override with GEMINI_MODEL in .env when Google retires one.
+  static String get geminiModel {
+    final m = _get('GEMINI_MODEL').trim();
+    return m.isEmpty ? 'gemini-3.6-flash' : m;
+  }
   static bool get hasSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
   static bool get hasGemini => geminiApiKey.isNotEmpty;
 }

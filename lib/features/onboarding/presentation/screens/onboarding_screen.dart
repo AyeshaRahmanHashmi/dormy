@@ -7,6 +7,9 @@ import '../../../../core/di/providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/models/user_profile.dart';
 import '../../../mascot/presentation/widgets/mascot_view.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
+import '../../../../shared/models/city_filters.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -48,8 +51,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final cities = ref.watch(citiesProvider).valueOrNull ?? [];
+    final chosenCity = cityFor(cities, _cityId);
     final unis = (ref.watch(universitiesProvider).valueOrNull ?? [])
-        .where((u) => u.cityId == _cityId)
+        .where((u) => universityInCity(u, chosenCity))
         .toList();
 
     return Scaffold(
@@ -57,7 +61,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Center(child: MascotView(size: 160)),
+            const IllustrationHeader(asset: AppImages.guyAppear, height: 170),
             const SizedBox(height: 8),
             Text(l.welcomeTitle,
                 style: Theme.of(context).textTheme.headlineMedium,

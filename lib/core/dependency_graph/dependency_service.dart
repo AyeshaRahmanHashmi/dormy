@@ -10,25 +10,48 @@ class CyclicDependencyException implements Exception {
 }
 
 /// Pure-Dart dependency logic for the arrival checklist (easy to unit test).
+///
+/// Prerequisites may be written as ids or titles (any case). A prerequisite that
+/// points at nothing is ignored, so a typo in the data can never lock a task forever.
 class DependencyService {
   DependencyService(List<ChecklistItem> items)
       : _items = {for (final i in items) i.id: i} {
+    final byKey = <String, String>{};
+    for (final i in items) {
+      byKey[i.id.trim().toLowerCase()] = i.id;
+    }
+    for (final i in items) {
+      byKey.putIfAbsent(i.title.trim().toLowerCase(), () => i.id);
+    }
+    for (final i in items) {
+      final resolved = <String>[];
+      for (final d in i.dependsOn) {
+        final target = byKey[d.trim().toLowerCase()];
+        if (target != null && target != i.id && !resolved.contains(target)) {
+          resolved.add(target);
+        }
+      }
+      _deps[i.id] = resolved;
+    }
     _order = _topologicalOrder();
   }
 
   final Map<String, ChecklistItem> _items;
+  final Map<String, List<String>> _deps = {};
   late final List<String> _order;
 
   /// Task ids in an order where prerequisites always come first.
   List<String> get order => _order;
+
+  /// Resolved prerequisite ids of [id].
+  List<String> prerequisitesOf(String id) => _deps[id] ?? const [];
 
   /// Resolves the state of every task given the completed set.
   /// A task counts as done only if all of its prerequisites are done too.
   List<TaskNode> resolve(Set<String> completed) {
     final effective = <String>{};
     for (final id in _order) {
-      final item = _items[id]!;
-      if (completed.contains(id) && _depsMet(item, effective)) {
+      if (completed.contains(id) && _depsMet(id, effective)) {
         effective.add(id);
       }
     }
@@ -37,12 +60,12 @@ class DependencyService {
         TaskNode(
           id: id,
           title: _items[id]!.title,
-          dependsOn: _items[id]!.dependsOn,
+          dependsOn: _deps[id] ?? const [],
           state: effective.contains(id)
               ? TaskState.done
-              : _depsMet(_items[id]!, effective)
-                  ? TaskState.available
-                  : TaskState.locked,
+              : _depsMet(id, effective)
+              ? TaskState.available
+              : TaskState.locked,
         ),
     ];
   }
@@ -53,7 +76,7 @@ class DependencyService {
         .where((n) => n.state == TaskState.done)
         .map((n) => n.id)
         .toSet();
-    return _items[id]!.dependsOn.where((d) => !done.contains(d)).toList();
+    return (_deps[id] ?? const []).where((d) => !done.contains(d)).toList();
   }
 
   /// Marks [id] done. Throws [StateError] if it is still locked.
@@ -71,8 +94,8 @@ class DependencyService {
     while (changed) {
       changed = false;
       for (final item in _items.values) {
-        if (result.contains(item.id) &&
-            item.dependsOn.any((d) => !result.contains(d))) {
+        final deps = _deps[item.id] ?? const [];
+        if (result.contains(item.id) && deps.any((d) => !result.contains(d))) {
           result.remove(item.id);
           changed = true;
         }
@@ -92,8 +115,8 @@ class DependencyService {
     return done / _items.length;
   }
 
-  bool _depsMet(ChecklistItem item, Set<String> done) =>
-      item.dependsOn.every(done.contains);
+  bool _depsMet(String id, Set<String> done) =>
+      (_deps[id] ?? const []).every(done.contains);
 
   List<String> _topologicalOrder() {
     final result = <String>[];
@@ -105,10 +128,8 @@ class DependencyService {
       if (visiting.contains(id)) {
         throw CyclicDependencyException([...visiting, id]);
       }
-      final item = _items[id];
-      if (item == null) return; // unknown prerequisite: ignore
       visiting.add(id);
-      for (final d in item.dependsOn) {
+      for (final d in _deps[id] ?? const []) {
         visit(d);
       }
       visiting.removeLast();

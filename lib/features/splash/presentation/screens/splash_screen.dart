@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../shared/widgets/brand_logo.dart';
 import '../../../mascot/presentation/widgets/mascot_view.dart';
 
 /// Animated launch screen: lavender blobs drift, the mascot pops in, the logo
@@ -67,7 +66,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const MascotView(size: 190)
+                const MascotView(size: 230)
                     .animate()
                     .scale(
                         begin: const Offset(0.3, 0.3),
@@ -75,10 +74,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         duration: 750.ms,
                         curve: Curves.elasticOut)
                     .fadeIn(duration: 300.ms),
-                const SizedBox(height: 20),
-                const BrandLogo(height: 54)
-                    .animate(delay: 650.ms)
-                    .fadeIn(duration: 450.ms)
+                const SizedBox(height: 24),
+                Text(l.splashTagline,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: AppColors.lavenderDark, fontWeight: FontWeight.w600))
+                    .animate(delay: 700.ms)
+                    .fadeIn(duration: 500.ms)
                     .slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: 8),
                 Text(l.splashTagline,

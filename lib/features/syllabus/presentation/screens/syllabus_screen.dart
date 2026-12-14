@@ -9,6 +9,8 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/syllabus_extractor.dart';
 import '../../domain/deadline.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
 
 /// Upload a syllabus (PDF / .txt) or paste its text -> Gemini summary, grading
 /// breakdown and deadlines -> save to Calendar with reminders.
@@ -74,7 +76,10 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen> {
             : Deadline.parse(r, course: _fileName?.replaceAll(RegExp(r'\.\w+$'), '') ?? '');
       });
     } catch (e) {
-      setState(() => _result = 'Something went wrong: $e');
+      setState(() {
+        _result = e.toString();
+        _found = const [];
+      });
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -109,6 +114,11 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const IllustrationHeader(
+              asset: AppImages.book,
+              title: 'Turn your syllabus into a plan',
+              height: 110,
+            ),
             // Upload card
             InkWell(
               borderRadius: BorderRadius.circular(24),

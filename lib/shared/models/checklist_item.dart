@@ -1,3 +1,5 @@
+import 'json_utils.dart';
+
 class ChecklistItem {
   const ChecklistItem({
     required this.id,
@@ -13,17 +15,33 @@ class ChecklistItem {
   final String title;
   final String description;
   final String category;
+
+  /// Raw prerequisite references (ids, or titles). The dependency service
+  /// resolves them and ignores any that point to nothing.
   final List<String> dependsOn;
   final String? officialLink;
   final int? estimatedDays;
 
-  factory ChecklistItem.fromJson(Map<String, dynamic> j) => ChecklistItem(
-        id: j['id'] as String,
-        title: j['title'] as String? ?? '',
-        description: j['description'] as String? ?? '',
-        category: j['category'] as String? ?? 'general',
-        dependsOn: ((j['dependsOn'] as List?) ?? const []).cast<String>(),
-        officialLink: j['officialLink'] as String?,
-        estimatedDays: (j['estimatedDays'] as num?)?.toInt(),
-      );
+  factory ChecklistItem.fromJson(Map<String, dynamic> j) {
+    final title = J.str(j, ['title', 'name', 'task', 'label']);
+    return ChecklistItem(
+      id: J.str(j, ['id', 'taskId', 'task_id', 'key', 'slug'], title),
+      title: title,
+      description: J.str(j, ['description', 'details', 'desc', 'body']),
+      category: J.str(j, ['category', 'type', 'group'], 'general'),
+      dependsOn: J.strList(j, [
+        'dependsOn',
+        'depends_on',
+        'dependencies',
+        'prerequisites',
+        'prereqs',
+        'requires',
+        'requirements',
+        'after',
+        'blockedBy',
+      ]),
+      officialLink: J.strOrNull(j, ['officialLink', 'official_link', 'link', 'url']),
+      estimatedDays: J.integer(j, ['estimatedDays', 'estimated_days', 'days', 'duration']),
+    );
+  }
 }

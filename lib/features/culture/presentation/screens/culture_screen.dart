@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/empty_state.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
 
 class CultureScreen extends ConsumerWidget {
   const CultureScreen({super.key});
@@ -22,6 +24,7 @@ class CultureScreen extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const IllustrationHeader(asset: AppImages.cooking, height: 130),
                   for (final c in list)
                     Card(
                       child: Padding(

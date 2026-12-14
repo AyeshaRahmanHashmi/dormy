@@ -9,6 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/models/user_profile.dart';
 import '../../../../shared/widgets/tool_scaffold.dart';
 import '../../../mascot/presentation/widgets/mascot_view.dart';
+import '../../../../shared/models/city_filters.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -52,8 +53,10 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   }
 
   Future<void> _changeUniversity(UserProfile p) async {
+    final cities = await ref.read(citiesProvider.future);
+    final myCity = cityFor(cities, p.cityId);
     final unis = (await ref.read(universitiesProvider.future))
-        .where((u) => u.cityId == p.cityId)
+        .where((u) => universityInCity(u, myCity))
         .toList();
     if (!mounted) return;
     final picked = await showModalBottomSheet<String>(

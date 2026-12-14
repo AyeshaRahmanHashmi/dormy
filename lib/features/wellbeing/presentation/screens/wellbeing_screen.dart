@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/providers.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/config/app_images.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class WellbeingScreen extends ConsumerStatefulWidget {
   const WellbeingScreen({super.key});
@@ -16,6 +18,19 @@ class _WellbeingScreenState extends ConsumerState<WellbeingScreen> {
   String? _mood;
   String? _reply;
   bool _loading = false;
+
+  String _illustration() {
+    switch (_mood) {
+      case '😄 Great':
+      case '🙂 Okay':
+        return AppImages.motivated;
+      case '😞 Low':
+      case '😣 Struggling':
+        return AppImages.studyStress;
+      default:
+        return AppImages.offerCoffee;
+    }
+  }
 
   Future<void> _checkIn(String mood) async {
     setState(() {
@@ -44,6 +59,16 @@ class _WellbeingScreenState extends ConsumerState<WellbeingScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          AnimatedSwitcher(
+            duration: 350.ms,
+            child: Image.asset(
+              _illustration(),
+              key: ValueKey(_illustration()),
+              height: 140,
+              errorBuilder: (_, __, ___) => const SizedBox(height: 140),
+            ),
+          ),
+          const SizedBox(height: 8),
           Text('How are you feeling?', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [

@@ -6,6 +6,8 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/mascot_bubble.dart';
 import '../../../../shared/widgets/tool_scaffold.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
@@ -33,6 +35,7 @@ class HelpScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const IllustrationHeader(asset: AppImages.confused, height: 130),
           const MascotBubble(message: 'Stuck? Here are answers to the things new students ask most.')
               .animate()
               .fadeIn()

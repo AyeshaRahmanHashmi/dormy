@@ -15,88 +15,17 @@ class RemindersScreen extends ConsumerWidget {
   const RemindersScreen({super.key});
 
   Future<void> _addCustom(BuildContext context, WidgetRef ref) async {
-    final title = TextEditingController();
-    DateTime? date;
-    TimeOfDay? time;
-
-    final created = await showModalBottomSheet<bool>(
+    final result = await showModalBottomSheet<_NewReminder>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (c) => StatefulBuilder(
-        builder: (c, setSheet) => Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, MediaQuery.of(c).viewInsets.bottom + 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('New reminder', style: Theme.of(c).textTheme.titleLarge),
-              const SizedBox(height: 12),
-              TextField(
-                controller: title,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(hintText: 'e.g. Submit hostel form'),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      icon: const Icon(Icons.calendar_today_outlined),
-                      label: Text(date == null ? 'Date' : Formatters.date(date!)),
-                      onPressed: () async {
-                        final d = await showDatePicker(
-                          context: c,
-                          initialDate: DateTime.now().add(const Duration(days: 1)),
-                          firstDate: DateTime.now(),
-                          lastDate: DateTime.now().add(const Duration(days: 730)),
-                        );
-                        if (d != null) setSheet(() => date = d);
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      icon: const Icon(Icons.schedule_outlined),
-                      label: Text(time == null ? 'Time' : time!.format(c)),
-                      onPressed: () async {
-                        final tm = await showTimePicker(
-                            context: c, initialTime: const TimeOfDay(hour: 9, minute: 0));
-                        if (tm != null) setSheet(() => time = tm);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () {
-                        if (title.text.trim().isEmpty || date == null || time == null) {
-                          ScaffoldMessenger.of(c).showSnackBar(const SnackBar(
-                              content: Text('Add a title, date and time.')));
-                          return;
-                        }
-                        final when = DateTime(date!.year, date!.month, date!.day,
-                            time!.hour, time!.minute);
-                        if (!when.isAfter(DateTime.now())) {
-                          ScaffoldMessenger.of(c).showSnackBar(const SnackBar(
-                              content: Text('Pick a time in the future.')));
-                          return;
-                        }
-                        ref.read(remindersProvider.notifier).addCustom(title.text.trim(), when);
-                        Navigator.pop(c, true);
-                      },
-                child: const Text('Save reminder'),
-              ),
-            ],
-          ),
-        ),
-      ),
+      builder: (_) => const _NewReminderSheet(),
     );
-    title.dispose();
+    if (result == null) return;
 
-    if (created == true && context.mounted && !ref.read(notifSettingsProvider).enabled) {
+    await ref.read(remindersProvider.notifier).addCustom(result.title, result.when);
+
+    if (context.mounted && !ref.read(notifSettingsProvider).enabled) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Saved. Turn on notifications to get alerted.'),
         action: SnackBarAction(
@@ -218,6 +147,99 @@ class RemindersScreen extends ConsumerWidget {
                 }),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _NewReminder {
+  const _NewReminder(this.title, this.when);
+  final String title;
+  final DateTime when;
+}
+
+class _NewReminderSheet extends StatefulWidget {
+  const _NewReminderSheet();
+
+  @override
+  State<_NewReminderSheet> createState() => _NewReminderSheetState();
+}
+
+class _NewReminderSheetState extends State<_NewReminderSheet> {
+  final _title = TextEditingController();
+  DateTime? _date;
+  TimeOfDay? _time;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final messenger = ScaffoldMessenger.of(context);
+    if (_title.text.trim().isEmpty || _date == null || _time == null) {
+      messenger.showSnackBar(const SnackBar(content: Text('Add a title, date and time.')));
+      return;
+    }
+    final when = DateTime(_date!.year, _date!.month, _date!.day, _time!.hour, _time!.minute);
+    if (!when.isAfter(DateTime.now())) {
+      messenger.showSnackBar(const SnackBar(content: Text('Pick a time in the future.')));
+      return;
+    }
+    Navigator.of(context).pop(_NewReminder(_title.text.trim(), when));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 4, 20, MediaQuery.of(context).viewInsets.bottom + 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('New reminder', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _title,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: const InputDecoration(hintText: 'e.g. Submit hostel form'),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.calendar_today_outlined),
+                  label: Text(_date == null ? 'Date' : Formatters.date(_date!)),
+                  onPressed: () async {
+                    final d = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now().add(const Duration(days: 1)),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime.now().add(const Duration(days: 730)),
+                    );
+                    if (d != null && mounted) setState(() => _date = d);
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.schedule_outlined),
+                  label: Text(_time == null ? 'Time' : _time!.format(context)),
+                  onPressed: () async {
+                    final tm = await showTimePicker(
+                        context: context, initialTime: const TimeOfDay(hour: 9, minute: 0));
+                    if (tm != null && mounted) setState(() => _time = tm);
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton(onPressed: _save, child: const Text('Save reminder')),
+        ],
       ),
     );
   }

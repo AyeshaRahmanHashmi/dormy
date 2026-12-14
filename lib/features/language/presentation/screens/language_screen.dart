@@ -5,6 +5,8 @@ import '../../../../core/config/constants.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/empty_state.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
 
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
@@ -23,6 +25,7 @@ class LanguageScreen extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const IllustrationHeader(asset: AppImages.people, height: 120),
                   for (final p in list)
                     Card(
                       child: ListTile(

@@ -9,6 +9,10 @@ import '../../../../core/di/providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
+import '../../../../shared/models/city.dart';
+import '../../../../shared/models/city_filters.dart';
 
 enum _Kind { university, hostel }
 
@@ -35,11 +39,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   bool _showHostels = true;
   _Place? _selected;
 
-  List<_Place> _places(String? cityId) {
+  List<_Place> _places(City? city) {
     final unis = ref.watch(universitiesProvider).valueOrNull ?? [];
     final hostels = ref.watch(hostelsProvider).valueOrNull ?? [];
     final out = <_Place>[];
-    for (final u in unis.where((u) => cityId == null || u.cityId == cityId)) {
+    for (final u in unis.where((u) => universityInCity(u, city))) {
       if (u.lat != null && u.lng != null) {
         out.add(_Place(_Kind.university, u.name, LatLng(u.lat!, u.lng!),
             subtitle: u.shortName));
@@ -52,7 +56,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         }
       }
     }
-    for (final h in hostels.where((h) => cityId == null || h.cityId == cityId)) {
+    for (final h in hostels.where((h) => hostelInCity(h, city, unis))) {
       if (h.lat != null && h.lng != null) {
         out.add(_Place(_Kind.hostel, h.name, LatLng(h.lat!, h.lng!),
             subtitle: h.address,
@@ -96,14 +100,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final t = Theme.of(context).textTheme;
-    final cityId = ref.watch(profileProvider)?.cityId;
     final cities = ref.watch(citiesProvider).valueOrNull ?? [];
-    final city = cities.where((c) => c.id == cityId).firstOrNull;
+    final city = cityFor(cities, ref.watch(profileProvider)?.cityId);
     final center = (city?.lat != null && city?.lng != null)
         ? LatLng(city!.lat!, city.lng!)
         : const LatLng(30.3753, 69.3451); // Pakistan
 
-    final all = _places(cityId);
+    var all = _places(city);
+    if (all.isEmpty && city != null) all = _places(null); // nothing for this city: show everything
     final visible = _visible(all);
 
     return Scaffold(
@@ -225,8 +229,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               child: Card(
                 child: Padding(
                   padding: const EdgeInsets.all(14),
-                  child: Text('No places with coordinates for your city yet.',
-                      style: t.bodyMedium, textAlign: TextAlign.center),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(AppImages.city,
+                          height: 90,
+                          errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                      const SizedBox(height: 8),
+                      Text('No places with coordinates for your city yet.',
+                          style: t.bodyMedium, textAlign: TextAlign.center),
+                    ],
+                  ),
                 ),
               ),
             ),

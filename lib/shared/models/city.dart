@@ -1,3 +1,5 @@
+import 'json_utils.dart';
+
 class City {
   const City({
     required this.id,
@@ -15,12 +17,18 @@ class City {
   final double? lng;
   final String description;
 
-  factory City.fromJson(Map<String, dynamic> j) => City(
-        id: j['id'] as String,
-        name: j['name'] as String? ?? '',
-        country: j['country'] as String? ?? '',
-        lat: (j['lat'] as num?)?.toDouble(),
-        lng: (j['lng'] as num?)?.toDouble(),
-        description: j['description'] as String? ?? '',
-      );
+  /// True if [value] (an id or a name from another data file) refers to this city.
+  bool matches(String? value) => sameId(value, id) || sameId(value, name);
+
+  factory City.fromJson(Map<String, dynamic> j) {
+    final name = J.str(j, ['name', 'cityName', 'city']);
+    return City(
+      id: J.str(j, ['id', 'cityId', 'city_id', 'slug'], name),
+      name: name,
+      country: J.str(j, ['country']),
+      lat: J.dbl(j, ['lat', 'latitude']),
+      lng: J.dbl(j, ['lng', 'lon', 'long', 'longitude']),
+      description: J.str(j, ['description', 'about']),
+    );
+  }
 }

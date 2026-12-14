@@ -7,6 +7,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/empty_state.dart';
+import '../../../../core/config/app_images.dart';
+import '../../../../shared/widgets/illustration_header.dart';
+import '../../../../shared/models/city_filters.dart';
 
 class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
@@ -14,7 +17,8 @@ class EventsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final cityId = ref.watch(profileProvider)?.cityId;
+    final cities = ref.watch(citiesProvider).valueOrNull ?? [];
+    final myCity = cityFor(cities, ref.watch(profileProvider)?.cityId);
     final data = ref.watch(eventsProvider);
     final reminders = ref.watch(remindersProvider); // rebuild when a bell toggles
     final notifOn = ref.watch(notifSettingsProvider).enabled;
@@ -25,9 +29,7 @@ class EventsScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => EmptyState(title: l.emptyTitle, body: '$e'),
         data: (all) {
-          final list = all
-              .where((e) => cityId == null || e.cityId == cityId)
-              .toList()
+          final list = all.where((e) => eventInCity(e, myCity)).toList()
             ..sort((a, b) => a.date.compareTo(b.date));
           if (list.isEmpty) {
             return EmptyState(title: l.emptyTitle, body: l.emptyBody);
@@ -35,6 +37,7 @@ class EventsScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              const IllustrationHeader(asset: AppImages.groupCelebrate, height: 130),
               for (final (i, e) in list.indexed)
                 Builder(builder: (context) {
                   final key = 'event:${e.id}';

@@ -1,3 +1,5 @@
+import 'json_utils.dart';
+
 class SubCampus {
   const SubCampus({
     required this.id,
@@ -13,11 +15,14 @@ class SubCampus {
   final double? lng;
   final String address;
 
-  factory SubCampus.fromJson(Map<String, dynamic> j) => SubCampus(
-        id: j['id'] as String,
-        name: j['name'] as String? ?? '',
-        lat: (j['lat'] as num?)?.toDouble(),
-        lng: (j['lng'] as num?)?.toDouble(),
-        address: j['address'] as String? ?? '',
-      );
+  factory SubCampus.fromJson(Map<String, dynamic> j) {
+    final name = J.str(j, ['name', 'campusName', 'title']);
+    return SubCampus(
+      id: J.str(j, ['id', 'campusId'], name),
+      name: name,
+      lat: J.dbl(j, ['lat', 'latitude']),
+      lng: J.dbl(j, ['lng', 'lon', 'long', 'longitude']),
+      address: J.str(j, ['address', 'location']),
+    );
+  }
 }

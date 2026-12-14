@@ -9,6 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/models/user_profile.dart';
 import '../../../../shared/widgets/brand_logo.dart';
 import '../../../mascot/presentation/widgets/mascot_view.dart';
+import '../../../../shared/models/city_filters.dart';
 
 /// Login / sign-up with Firebase. Sign-up also asks for city + university.
 class AuthScreen extends ConsumerStatefulWidget {
@@ -54,9 +55,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       _busy = true;
       _error = null;
     });
-    ref.read(authBusyProvider.notifier).state = true;
+    // Grab everything BEFORE any await: a successful login disposes this screen.
+    final busyFlag = ref.read(authBusyProvider.notifier);
     final fb = ref.read(firebaseServiceProvider);
     final profiles = ref.read(profileProvider.notifier);
+    busyFlag.state = true;
     try {
       if (_signUp) {
         await fb.signUp(_name.text, _email.text, _password.text);
@@ -74,13 +77,13 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         } else {
           // Signed in but no profile yet: release the hold and the guard
           // sends us to /onboarding to pick a university.
-          ref.read(authBusyProvider.notifier).state = false;
+          busyFlag.state = false;
         }
       }
     } catch (e) {
       setState(() => _error = FirebaseService.friendlyError(e));
     } finally {
-      ref.read(authBusyProvider.notifier).state = false;
+      busyFlag.state = false;
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -116,8 +119,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     final t = Theme.of(context).textTheme;
     final fbReady = ref.watch(firebaseServiceProvider).available;
     final cities = ref.watch(citiesProvider).valueOrNull ?? [];
+    final chosenCity = cityFor(cities, _cityId);
     final unis = (ref.watch(universitiesProvider).valueOrNull ?? [])
-        .where((u) => u.cityId == _cityId)
+        .where((u) => universityInCity(u, chosenCity))
         .toList();
 
     return Scaffold(
@@ -153,7 +157,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         textAlign: TextAlign.center),
                     const SizedBox(height: 24),
                     if (!fbReady)
-                      Container(
+                      fbReady
+                          ? const SizedBox(height: 0)
+                          : Container(
                         margin: const EdgeInsets.only(bottom: 16),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
@@ -162,7 +168,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         ),
                         child: const Text(
                             'Firebase is not configured yet (run `flutterfire configure`). '
-                            'You can still explore as a guest.'),
+                                'You can still explore as a guest.'),
                       ),
                     AnimatedSize(
                       duration: 300.ms,

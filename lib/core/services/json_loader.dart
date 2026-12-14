@@ -19,9 +19,14 @@ class JsonLoader {
     T Function(Map<String, dynamic>) parse,
   ) async {
     final raw = await rootBundle.loadString(path);
-    final list = jsonDecode(raw) as List;
-    return list
-        .map((e) => parse(Map<String, dynamic>.from(e as Map)))
+    var decoded = jsonDecode(raw);
+    // Accept {"universities": [...]} style wrappers as well as bare lists.
+    if (decoded is Map) {
+      decoded = decoded.values.firstWhere((v) => v is List, orElse: () => const []);
+    }
+    return (decoded as List)
+        .whereType<Map>()
+        .map((e) => parse(Map<String, dynamic>.from(e)))
         .toList();
   }
 
