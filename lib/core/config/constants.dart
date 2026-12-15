@@ -21,7 +21,7 @@ class Constants {
   // PNG shown if the .riv is missing or fails to load. Rename your file or edit this.
   static const mascotPng = '$imgDir/mascot/mascot.png';
   static const appVersion = '0.2.0';
-  static const supportEmail = 'support@dormy.app';
+  static const supportEmail = 'ayesha.7002.r@gmail.com';
 
   // Fonts
   static const urduFont = 'NotoNastaliqUrdu';
