@@ -44,6 +44,7 @@ class DependencyService {
   List<String> get order => _order;
 
   /// Resolved prerequisite ids of [id].
+  bool get hasDependencies => _deps.values.any((l) => l.isNotEmpty);
   List<String> prerequisitesOf(String id) => _deps[id] ?? const [];
 
   /// Resolves the state of every task given the completed set.

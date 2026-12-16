@@ -7,10 +7,22 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../core/config/app_images.dart';
 import '../../../../shared/widgets/illustration_header.dart';
+import '../../../../shared/models/phrase.dart';
 
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
 
+  Future<void> _say(BuildContext context, WidgetRef ref, Phrase p) async {
+    final problem = await ref.read(ttsServiceProvider).speakPhrase(
+      urdu: p.urdu,
+      roman: p.transliteration.isNotEmpty ? p.transliteration : p.local,
+    );
+    if (problem != null && context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(problem)));
+    }
+  }
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
@@ -47,11 +59,11 @@ class LanguageScreen extends ConsumerWidget {
                               Text(p.transliteration),
                           ],
                         ),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.volume_up_outlined),
-                          onPressed: () => ref
-                              .read(ttsServiceProvider)
-                              .speak(p.urdu.isNotEmpty ? p.urdu : p.local),
+                        onTap: () => _say(context, ref, p),
+                        trailing: IconButton.filledTonal(
+                          tooltip: 'Listen',
+                          icon: const Icon(Icons.volume_up_rounded),
+                          onPressed: () => _say(context, ref, p),
                         ),
                       ),
                     ),

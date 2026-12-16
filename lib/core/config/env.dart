@@ -10,6 +10,11 @@ class Env {
   static String get supabaseAnonKey => _get('SUPABASE_ANON_KEY');
   static String get geminiApiKey => _get('GEMINI_API_KEY');
 
+  /// Where bug reports are emailed. Set SUPPORT_EMAIL in .env.
+  static String get supportEmail {
+    final e = _get('SUPPORT_EMAIL').trim();
+    return e.isEmpty ? 'ayesha.7002.r@gmail.com' : e;
+  }
   /// Model name; override with GEMINI_MODEL in .env when Google retires one.
   static String get geminiModel {
     final m = _get('GEMINI_MODEL').trim();

@@ -53,6 +53,15 @@ class ChecklistScreen extends ConsumerWidget {
                 '${list.where((n) => n.state == TaskState.done).length} / ${list.length}',
                 height: 130,
               ),
+              if (svc != null && !svc.hasDependencies)
+                const Card(
+                  child: ListTile(
+                    leading: Icon(Icons.info_outline),
+                    title: Text('No prerequisites found in the checklist data'),
+                    subtitle: Text(
+                        'Tasks cannot lock because none of them lists a prerequisite the app understands. Check the field name in checklist_templates.json (dependsOn).'),
+                  ),
+                ),
               for (final n in list)
                 LockedTile(
                   title: n.title,

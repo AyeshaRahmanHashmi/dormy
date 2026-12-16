@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import 'dashboard_tools.dart';
+import '../../../../core/theme/app_gradients.dart';
 
 /// A tappable dashboard tile with a subtle press-scale animation.
 class ToolTile extends StatefulWidget {
@@ -21,7 +22,6 @@ class _ToolTileState extends State<ToolTile> {
   @override
   Widget build(BuildContext context) {
     final dark = widget.tool.dark;
-    final bg = dark ? AppColors.black : AppColors.lavenderLight;
     final fg = dark ? AppColors.white : AppColors.black;
     final iconBg = dark ? AppColors.lavender : AppColors.white;
     final big = widget.big;
@@ -38,7 +38,7 @@ class _ToolTileState extends State<ToolTile> {
         child: Container(
           padding: EdgeInsets.all(big ? 16 : 12),
           decoration: BoxDecoration(
-            color: bg,
+            gradient: dark ? AppGradients.dark : AppGradients.soft,
             borderRadius: BorderRadius.circular(big ? 24 : 20),
           ),
           child: Column(

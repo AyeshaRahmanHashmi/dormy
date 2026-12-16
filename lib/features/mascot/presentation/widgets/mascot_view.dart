@@ -63,3 +63,4 @@ class _MascotViewState extends State<MascotView> {
     );
   }
 }
+

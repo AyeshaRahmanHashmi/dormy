@@ -7,6 +7,7 @@ import 'core/di/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
+import 'core/theme/app_gradients.dart';
 
 class DormyApp extends ConsumerWidget {
   const DormyApp({super.key});
@@ -21,6 +22,7 @@ class DormyApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(urdu: code == 'ur'),
       routerConfig: router,
+      builder: (context, child) => PageBackground(child: child ?? const SizedBox.shrink()),
       locale: Locale(code),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

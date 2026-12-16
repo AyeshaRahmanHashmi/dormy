@@ -18,6 +18,13 @@ class Constants {
   static const imgDir = 'assets/images';
   static const logo = '$imgDir/blobman/logo.png';
   static const mascotRive = 'assets/rive/mascot.riv';
+  // Names inside mascot.riv.
+  static const mascotArtboard = 'Character';
+  static const mascotStateMachine = 'InLesson';
+  // Optional look tweaks applied when the mascot loads, by input name. Examples
+  // (Number inputs): shirt_color 0-6, bg_color 0-10, hair_style 1-3, gender 1-2,
+  // eyes_type 1-2, outline 0 or 100. Bool inputs: colourful, flip. Leave empty to keep the file as designed.
+  static const Map<String, double> mascotLook = {};
   // PNG shown if the .riv is missing or fails to load. Rename your file or edit this.
   static const mascotPng = '$imgDir/mascot/mascot.png';
   static const appVersion = '0.2.0';

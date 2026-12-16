@@ -52,6 +52,35 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     }
   }
 
+  Future<void> _changeCity(UserProfile p) async {
+    final cities = await ref.read(citiesProvider.future);
+    if (!mounted) return;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final city in cities)
+              ListTile(
+                leading: const Icon(Icons.location_city_outlined),
+                title: Text(city.name),
+                subtitle: city.country.isEmpty ? null : Text(city.country),
+                trailing: city.matches(p.cityId) ? const Icon(Icons.check) : null,
+                onTap: () => Navigator.pop(c, city.id),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || picked == p.cityId) return;
+    // The old university may not be in the new city, so clear it and ask again.
+    final updated = p.copyWith(cityId: picked, universityId: '');
+    await ref.read(profileProvider.notifier).save(updated);
+    if (mounted) await _changeUniversity(updated);
+  }
+
   Future<void> _changeUniversity(UserProfile p) async {
     final cities = await ref.read(citiesProvider.future);
     final myCity = cityFor(cities, p.cityId);
@@ -97,8 +126,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
     if (profile == null) return ToolScaffold(title: l.account, body: const SizedBox());
 
-    final cityName = cities.where((c) => c.id == profile.cityId).map((c) => c.name).firstOrNull ?? '—';
-    final uniName = unis.where((u) => u.id == profile.universityId).map((u) => u.name).firstOrNull ?? 'Not set';
+    final cityName = cityFor(cities, profile.cityId)?.name ?? '—';
+    final uniName = unis.where((u) => u.id == profile.universityId && profile.universityId != '').map((u) => u.name).firstOrNull ?? 'Not set';
 
     Widget row(IconData icon, String label, String value, {VoidCallback? onTap}) => Card(
           child: ListTile(
@@ -129,7 +158,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             ),
           ).animate().fadeIn().slideY(begin: 0.08, end: 0),
           const SizedBox(height: 16),
-          row(Icons.location_city_outlined, 'City', cityName),
+          row(Icons.location_city_outlined, 'City', cityName,
+              onTap: () => _changeCity(profile)),
           row(Icons.school_outlined, 'University', uniName,
               onTap: () => _changeUniversity(profile)),
           row(Icons.translate_rounded, l.language, profile.languageCode == 'ur' ? 'اردو' : 'English'),

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/theme/app_gradients.dart';
 
 /// Soft fade + slight upward slide used for every route, for a seamless feel.
 CustomTransitionPage<void> dormyPage(GoRouterState state, Widget child,
     {bool fadeOnly = false}) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
-    child: child,
+    child: PageBackground(child: child),
     transitionDuration: const Duration(milliseconds: 380),
     reverseTransitionDuration: const Duration(milliseconds: 280),
     transitionsBuilder: (context, animation, secondary, child) {

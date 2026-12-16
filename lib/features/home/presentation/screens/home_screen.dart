@@ -12,6 +12,7 @@ import '../../../../shared/widgets/progress_ring.dart';
 import '../../../mascot/presentation/widgets/mascot_view.dart';
 import '../widgets/dashboard_tools.dart';
 import '../widgets/tool_tile.dart';
+import '../../../../core/theme/app_gradients.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -54,8 +55,11 @@ class HomeScreen extends ConsumerWidget {
                 margin: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                 padding: const EdgeInsets.fromLTRB(20, 16, 8, 16),
                 decoration: BoxDecoration(
-                  color: AppColors.lavender,
+                  gradient: AppGradients.hero,
                   borderRadius: BorderRadius.circular(28),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x338B73D9), blurRadius: 18, offset: Offset(0, 8)),
+                  ],
                 ),
                 child: Row(
                   children: [

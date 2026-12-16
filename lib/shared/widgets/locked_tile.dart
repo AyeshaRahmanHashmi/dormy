@@ -29,9 +29,23 @@ class LockedTile extends StatelessWidget {
       child: Card(
         child: ListTile(
           onTap: locked ? onLockedTap : () => onChanged?.call(!done),
-          leading: locked
-              ? const Icon(Icons.lock_outline, color: AppColors.grey)
-              : Checkbox(value: done, onChanged: (v) => onChanged?.call(v ?? false)),
+          leading: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 320),
+            switchInCurve: Curves.easeOutBack,
+            transitionBuilder: (child, anim) => ScaleTransition(
+              scale: anim,
+              child: RotationTransition(
+                turns: Tween(begin: 0.9, end: 1.0).animate(anim),
+                child: child,
+              ),
+            ),
+            child: locked
+                ? const Icon(Icons.lock_rounded, key: ValueKey('lock'), color: AppColors.lavenderDeep)
+                : Checkbox(
+                key: const ValueKey('box'),
+                value: done,
+                onChanged: (v) => onChanged?.call(v ?? false)),
+          ),
           title: Text(
             title,
             style: t.titleSmall?.copyWith(

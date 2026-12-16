@@ -7,6 +7,8 @@ import '../../../../core/di/providers.dart';
 import '../../../../core/services/firebase_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/tool_scaffold.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/config/env.dart';
 
 /// Sends a bug report / complaint / suggestion to Firestore `reports`.
 class ContactScreen extends ConsumerStatefulWidget {
@@ -48,6 +50,24 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
     }
   }
 
+  /// Opens the phone's email app with the report filled in.
+  Future<void> _email() async {
+    final user = ref.read(firebaseServiceProvider).currentUser;
+    final body = '${_message.text.trim()}\n\n---\n'
+        'App: ${Constants.appName} ${Constants.appVersion}\n'
+        'Account: ${user?.email ?? 'guest'}';
+    final uri = Uri.parse('mailto:${Env.supportEmail}'
+        '?subject=${Uri.encodeComponent('[Dormy] $_category')}'
+        '&body=${Uri.encodeComponent(body)}');
+    var ok = false;
+    try {
+      ok = await launchUrl(uri);
+    } catch (_) {}
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('No email app found. Write to ${Env.supportEmail}')));
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -122,10 +142,14 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                           : const Text('Send'),
                     ),
                     const SizedBox(height: 12),
-                    Center(
-                      child: Text('Or email ${Constants.supportEmail}',
-                          style: t.bodySmall),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: _email,
+                      icon: const Icon(Icons.email_outlined),
+                      label: const Text('Send by email'),
                     ),
+                    const SizedBox(height: 8),
+                    Center(child: Text(Env.supportEmail, style: t.bodySmall)),
                   ],
                 ),
               ),
