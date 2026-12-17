@@ -5,4 +5,7 @@ build/
 pubspec.lock
 .idea/
 *.iml
+# Environment variables
 .env
+*.env
+

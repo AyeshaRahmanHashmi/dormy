@@ -119,17 +119,34 @@ class UniversityImage extends StatelessWidget {
       builder: (context, snap) {
         final path = snap.data;
         if (path == null) return _placeholder();
-        return path.startsWith('http')
+
+        final image = path.startsWith('http')
             ? Image.network(path,
-            height: height,
-            width: double.infinity,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
             errorBuilder: (_, __, ___) => _placeholder())
             : Image.asset(path,
-            height: height,
-            width: double.infinity,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
             errorBuilder: (_, __, ___) => _placeholder());
+
+        // Whole picture, centred, never cropped or stretched.
+        return Container(
+          height: height,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppColors.lavender.withOpacity(0.35),
+                Colors.white,
+              ],
+            ),
+          ),
+          padding: const EdgeInsets.all(12),
+          child: Center(child: image),
+        );
       },
     );
   }
