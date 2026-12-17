@@ -49,7 +49,6 @@ flutter:
   generate: true
 
   assets:
-    - .env
     - assets/data/
     - assets/images/mascot/
     - assets/images/blobman/

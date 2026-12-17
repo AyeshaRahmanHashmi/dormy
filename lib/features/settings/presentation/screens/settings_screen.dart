@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -170,8 +171,10 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.auto_awesome_outlined),
               title: const Text('Check AI connection'),
               subtitle: Text(Env.hasGemini
-                  ? 'Model: ${Env.geminiModel}'
-                  : 'No GEMINI_API_KEY found in .env'),
+                  ? 'Model: ${Env.geminiModel}  ·  key ends …${Env.geminiApiKey.substring(Env.geminiApiKey.length - 4)}'
+                  : dotenv.isInitialized
+                  ? '.env loaded but GEMINI_API_KEY is empty or missing'
+                  : '.env was not loaded (check pubspec assets, then rebuild)'),
               onTap: () async {
                 final m = ScaffoldMessenger.of(context);
                 m
