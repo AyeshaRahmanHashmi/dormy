@@ -8,6 +8,7 @@ import '../../../../shared/widgets/empty_state.dart';
 import '../../../../core/config/app_images.dart';
 import '../../../../shared/widgets/illustration_header.dart';
 import '../../../../shared/models/phrase.dart';
+import '../../../../core/theme/app_colors.dart';
 
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
@@ -62,6 +63,10 @@ class LanguageScreen extends ConsumerWidget {
                         onTap: () => _say(context, ref, p),
                         trailing: IconButton.filledTonal(
                           tooltip: 'Listen',
+                          style: IconButton.styleFrom(
+                            backgroundColor: AppColors.lavender,
+                            foregroundColor: AppColors.lavenderDark,
+                          ),
                           icon: const Icon(Icons.volume_up_rounded),
                           onPressed: () => _say(context, ref, p),
                         ),

@@ -82,13 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     .fadeIn(duration: 500.ms)
                     .slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: 8),
-                Text(l.splashTagline,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
-                            ?.copyWith(color: AppColors.grey))
-                    .animate(delay: 1000.ms)
-                    .fadeIn(duration: 500.ms),
+
               ],
             ),
           ),
