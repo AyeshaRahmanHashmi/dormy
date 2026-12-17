@@ -20,6 +20,10 @@ class DependencyService {
     for (final i in items) {
       byKey[i.id.trim().toLowerCase()] = i.id;
     }
+    // Tasks may also be referred to by their node id (taskNodeId).
+    for (final i in items) {
+      if (i.nodeId.isNotEmpty) byKey.putIfAbsent(i.nodeId.trim().toLowerCase(), () => i.id);
+    }
     for (final i in items) {
       byKey.putIfAbsent(i.title.trim().toLowerCase(), () => i.id);
     }

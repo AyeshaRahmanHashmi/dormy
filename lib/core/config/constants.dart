@@ -39,5 +39,5 @@ class Constants {
   static const cacheBox = 'cache_box';
 
   // Gemini
-  static const geminiModel = 'gemini-1.5-flash';
+  static const geminiModel = 'gemini-3.6-flash';
 }

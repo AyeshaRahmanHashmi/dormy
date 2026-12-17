@@ -4,6 +4,7 @@ class ChecklistItem {
   const ChecklistItem({
     required this.id,
     required this.title,
+    this.nodeId = '',
     this.description = '',
     this.category = 'general',
     this.dependsOn = const [],
@@ -15,6 +16,7 @@ class ChecklistItem {
   final String title;
   final String description;
   final String category;
+  final String nodeId;
 
   /// Raw prerequisite references (ids, or titles). The dependency service
   /// resolves them and ignores any that point to nothing.
@@ -29,6 +31,7 @@ class ChecklistItem {
       title: title,
       description: J.str(j, ['description', 'details', 'desc', 'body']),
       category: J.str(j, ['category', 'type', 'group'], 'general'),
+      nodeId: J.str(j, ['taskNodeId', 'task_node_id', 'nodeId', 'node_id']),
       dependsOn: J.strList(j, [
         'dependsOn',
         'depends_on',

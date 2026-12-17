@@ -37,7 +37,9 @@
     "title": "Open student bank account",
     "description": "Open an account at HBL, Meezan, or Ufone Microfinance. Bring your passport, admission letter, and SIM.",
     "taskNodeId": "bank_account_opened",
-    "dependsOn": ["sim_purchased"],
+    "dependsOn": [
+      "sim_purchase"
+    ],
     "requiresEvidence": false
   },
   {
@@ -57,7 +59,9 @@
     "title": "Upload syllabus for calendar extraction",
     "description": "Upload your course syllabus PDF so the app can extract deadlines and add them to your calendar.",
     "taskNodeId": "syllabus_uploaded",
-    "dependsOn": ["arrival_confirmed"],
+    "dependsOn": [
+      "international_office"
+    ],
     "requiresEvidence": false,
     "deepLink": "syllabus"
   },
@@ -68,7 +72,9 @@
     "title": "Sync deadlines to device calendar",
     "description": "Review extracted events and confirm them to write to your device calendar.",
     "taskNodeId": "calendar_synced",
-    "dependsOn": ["syllabus_uploaded"],
+    "dependsOn": [
+      "syllabus_upload"
+    ],
     "requiresEvidence": false,
     "deepLink": "syllabus"
   },
@@ -100,7 +106,9 @@
     "title": "Set up WhatsApp with local number",
     "description": "Update your WhatsApp to your new Pakistani number and inform family and friends.",
     "taskNodeId": "whatsapp_setup_done",
-    "dependsOn": ["sim_purchased"],
+    "dependsOn": [
+      "sim_purchase"
+    ],
     "requiresEvidence": false
   },
   {

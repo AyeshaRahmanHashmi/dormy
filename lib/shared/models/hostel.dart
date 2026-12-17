@@ -5,6 +5,7 @@ class Hostel {
     required this.id,
     required this.cityId,
     required this.name,
+    this.approxLocation = false,
     this.universityId = '',
     this.address = '',
     this.lat,
@@ -25,6 +26,7 @@ class Hostel {
   final String id;
   final String cityId;
   final String universityId;
+  final bool approxLocation;
   final String name;
   final String address;
   final double? lat;
@@ -52,6 +54,7 @@ class Hostel {
     return Hostel(
       id: J.str(j, ['id', 'hostelId', 'hostel_id'], name),
       cityId: J.str(j, ['cityId', 'city_id', 'city']),
+      approxLocation: J.str(j, ['locationAccuracy', 'location_accuracy'], 'exact').toLowerCase() != 'exact',
       universityId: J.str(j, [
         'universityId', 'university_id', 'university', 'nearUniversity', 'near_university', 'uni',
       ]),

@@ -7,6 +7,7 @@ import '../../../../core/di/providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/tool_scaffold.dart';
+import '../../../../core/config/env.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -161,6 +162,26 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                 ),
               ],
+            ),
+          ),
+          header('AI assistant'),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: const Text('Check AI connection'),
+              subtitle: Text(Env.hasGemini
+                  ? 'Model: ${Env.geminiModel}'
+                  : 'No GEMINI_API_KEY found in .env'),
+              onTap: () async {
+                final m = ScaffoldMessenger.of(context);
+                m
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(const SnackBar(content: Text('Contacting Gemini…')));
+                final problem = await ref.read(geminiServiceProvider).check();
+                m
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(content: Text(problem ?? 'AI is working ✓')));
+              },
             ),
           ),
           header('Data & privacy'),
